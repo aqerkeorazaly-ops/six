@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор на Inline-Block</title>
+    <style>
+        .calculator {
+            width: 320px;
+            background-color: #000;
+            margin-left: 550px;
+            margin-top: 150px;
+            font-size: 0; 
+        }
+        .display {
+            width: 100%;
+            height: 80px;
+            color: white;
+            font-size: 40px;
+            text-align: right;
+            padding: 20px;
+            box-sizing: border-box;
+            background-color: #000;
+        }
+        .btn {
+            display: inline-block;
+            width: 25%;
+            height: 70px;
+            font-size: 24px;
+            border: 1px solid #000;
+            box-sizing: border-box;
+            background-color: #d1d1d1;
+            color: black;
+            text-align: center;
+            line-height: 70px;
+        }
+        .orange { 
+            background-color: #d99a5b; 
+            color: white; }
+        .grey { 
+            background-color: #c4c4c4; 
+        }
+
+        .w-50 { 
+            width: 50%; 
+        }
+        .w-75 { 
+            width: 75%; 
+        }
+
+        .btn:active { 
+            background-color: #999; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <div class="display">0</div>
+
+        <div class="btn grey w-50">C</div>
+        <div class="btn grey">←</div>
+        <div class="btn orange">÷</div>
+        
+        <div class="btn">1</div>
+        <div class="btn">2</div>
+        <div class="btn">3</div>
+        <div class="btn orange">+</div>
+
+        <div class="btn">4</div>
+        <div class="btn">5</div>
+        <div class="btn">6</div>
+        <div class="btn orange">-</div>
+
+
+        <div class="btn">7</div>
+        <div class="btn">8</div>
+        <div class="btn">9</div>
+        <div class="btn orange">x</div>
+
+        <div class="btn w-75">0</div>
+        <div class="btn orange">=</div>
+    </div>
+    <script>
+    const display = document.querySelector('.display');
+    const buttons = document.querySelectorAll('.btn');
+
+    let current = '';
+    let operator = '';
+    let firstNumber = '';
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const value = btn.textContent;
+
+            if (value === 'C') {
+                current = '';
+                firstNumber = '';
+                operator = '';
+                display.textContent = '0';
+                return;
+            }
+
+            if (value === '←') {
+                current = current.slice(0, -1);
+                display.textContent = current || '0';
+                return;
+            }
+
+            if (['+', '-', 'x', '÷'].includes(value)) {
+                firstNumber = current;
+                operator = value;
+                current = '';
+                return;
+            }
+
+            if (value === '=') {
+                let result = 0;
+                const a = Number(firstNumber);
+                const b = Number(current);
+
+                if (operator === '+') result = a + b;
+                if (operator === '-') result = a - b;
+                if (operator === 'x') result = a * b;
+                if (operator === '÷') result = b !== 0 ? a / b : 'Error';
+
+                display.textContent = result;
+                current = result.toString();
+                return;
+            }
+            current += value;
+            display.textContent = current;
+        });
+    });
+</script>
+
+</body>
+</html>
